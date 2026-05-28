@@ -1,0 +1,341 @@
+{% comment %}
+  Custom USP / Features Section
+  File: sections/c-features-grid.liquid
+{% endcomment %}
+
+<section 
+  class="c-features"
+  style="
+    --c-bg: {{ section.settings.bg_color }};
+    --c-heading: {{ section.settings.heading_color }};
+    --c-text: {{ section.settings.text_color }};
+    --c-border: {{ section.settings.border_color }};
+    --c-icon: {{ section.settings.icon_color }};
+    --c-heading-size: {{ section.settings.heading_size }}px;
+    --c-text-size: {{ section.settings.text_size }}px;
+  "
+>
+  <div class="c-features__wrapper page-width">
+
+    <div class="c-features__grid">
+      {% for block in section.blocks %}
+        <div class="c-features__item" {{ block.shopify_attributes }}>
+
+          <div class="c-features__icon">
+            {% if block.settings.custom_icon != blank %}
+              {{
+                block.settings.custom_icon
+                | image_url: width: 80
+                | image_tag:
+                  loading: 'lazy',
+                  alt: block.settings.heading,
+                  class: 'c-features__icon-image'
+              }}
+            {% else %}
+              {% case block.settings.icon %}
+                
+                {% when 'truck' %}
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 17H6a2 2 0 01-2-2V7a2 2 0 012-2h8a2 2 0 012 2v8m-7 2a2 2 0 100 4 2 2 0 000-4zm10 0a2 2 0 100 4 2 2 0 000-4zm-3-2h3V11l-3-4h-4v8h4z"/>
+                  </svg>
+
+                {% when 'return' %}
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 14l-4-4m0 0l4-4m-4 4h11a4 4 0 110 8h-1"/>
+                  </svg>
+
+                {% when 'leaf' %}
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3C7 5 5 9 5 13a7 7 0 0014 0c0-4-2-8-7-10z"/>
+                  </svg>
+
+                {% when 'diamond' %}
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 9l6-6 6 6-6 12-6-12z"/>
+                  </svg>
+
+              {% endcase %}
+            {% endif %}
+          </div>
+
+          <h3 class="c-features__title">
+            {{ block.settings.heading }}
+          </h3>
+
+          <div class="c-features__text">
+            {{ block.settings.text }}
+          </div>
+
+        </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .c-features {
+    background: var(--c-bg);
+    padding: 70px 20px;
+  }
+
+  .c-features__wrapper {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .c-features__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--c-border);
+    border-bottom: 1px solid var(--c-border);
+  }
+
+  .c-features__item {
+    padding: 60px 35px;
+    text-align: center;
+    border-right: 1px solid var(--c-border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .c-features__item:last-child {
+    border-right: 0;
+  }
+
+  .c-features__icon {
+    width: 34px;
+    height: 34px;
+    color: var(--c-icon);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .c-features__icon svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .c-features__icon-image {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+  }
+
+  .c-features__title {
+    margin: 0 0 14px;
+    color: var(--c-heading);
+    font-size: var(--c-heading-size);
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    font-family: var(--font-heading-family);
+  }
+
+  .c-features__text {
+    color: var(--c-text);
+    font-size: var(--c-text-size);
+    line-height: 1.7;
+    max-width: 260px;
+    margin: 0 auto;
+    font-family: var(--font-body-family);
+  }
+
+  /* Tablet */
+  @media screen and (max-width: 989px) {
+    .c-features__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .c-features__item:nth-child(2) {
+      border-right: 0;
+    }
+
+    .c-features__item:nth-child(-n+2) {
+      border-bottom: 1px solid var(--c-border);
+    }
+  }
+
+  /* Mobile */
+  @media screen and (max-width: 749px) {
+
+    .c-features {
+      padding: 45px 16px;
+    }
+
+    .c-features__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .c-features__item {
+      border-right: 0;
+      border-bottom: 1px solid var(--c-border);
+      padding: 40px 20px;
+    }
+
+    .c-features__item:last-child {
+      border-bottom: 0;
+    }
+
+    .c-features__title {
+      font-size: calc(var(--c-heading-size) - 4px);
+    }
+
+    .c-features__text {
+      font-size: calc(var(--c-text-size) - 1px);
+      max-width: 100%;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "C Features Grid",
+  "tag": "section",
+  "class": "section-c-features",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#f5f2ed"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading Color",
+      "default": "#1f1f1f"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#6b625b"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border Color",
+      "default": "#d8d1c8"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Icon Color",
+      "default": "#1f1f1f"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading Font Size",
+      "min": 16,
+      "max": 42,
+      "step": 1,
+      "default": 24,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "label": "Text Font Size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 18,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature Item",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "truck",
+          "options": [
+            {
+              "value": "truck",
+              "label": "Truck"
+            },
+            {
+              "value": "return",
+              "label": "Return"
+            },
+            {
+              "value": "leaf",
+              "label": "Leaf"
+            },
+            {
+              "value": "diamond",
+              "label": "Diamond"
+            }
+          ]
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_icon",
+          "label": "Custom Icon"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Free shipping"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Content",
+          "default": "Add your feature description here."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "C Features Grid",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "heading": "Free EU shipping",
+            "text": "On every order over €120, no codes needed.",
+            "icon": "truck"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "heading": "30-day returns",
+            "text": "Free returns within 30 days, no questions.",
+            "icon": "return"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "heading": "Slow-made in Lisbon",
+            "text": "Cut, sewn, and pressed by our atelier team.",
+            "icon": "leaf"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "heading": "Lifetime repair",
+            "text": "We mend everything we make, for as long as you wear it.",
+            "icon": "diamond"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

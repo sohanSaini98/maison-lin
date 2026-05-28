@@ -1,0 +1,370 @@
+{% comment %}
+------------------------------------------------------------------------------
+Section: Summer Mood Lookbook
+File: sections/c-summer-lookbook.liquid
+------------------------------------------------------------------------------
+{% endcomment %}
+
+<section class="c-lookbook">
+  <div class="c-lookbook__container page-width">
+
+    <!-- Top Content -->
+    <div class="c-lookbook__top">
+      
+      <div class="c-lookbook__heading-wrap">
+        {% if section.settings.subheading != blank %}
+          <span class="c-lookbook__eyebrow">
+            {{ section.settings.subheading }}
+          </span>
+        {% endif %}
+
+        {% if section.settings.heading != blank %}
+          <h2 class="c-lookbook__heading">
+            {{ section.settings.heading }}
+          </h2>
+        {% endif %}
+      </div>
+
+      <div class="c-lookbook__content">
+        {% if section.settings.description != blank %}
+          <div class="c-lookbook__description rte">
+            {{ section.settings.description }}
+          </div>
+        {% endif %}
+
+        {% if section.settings.button_label != blank %}
+          <a href="{{ section.settings.button_link }}"
+             class="c-lookbook__button">
+            {{ section.settings.button_label }}
+          </a>
+        {% endif %}
+      </div>
+
+    </div>
+
+    <!-- Grid -->
+    <div class="c-lookbook__grid">
+
+      <!-- Large Image -->
+      <div class="c-lookbook__item c-lookbook__item--large">
+        {% if section.settings.large_image != blank %}
+          {{
+            section.settings.large_image
+            | image_url: width: 1200
+            | image_tag:
+              loading: 'lazy',
+              class: 'c-lookbook__image'
+          }}
+        {% else %}
+          {{ 'image' | placeholder_svg_tag: 'c-lookbook__placeholder' }}
+        {% endif %}
+      </div>
+
+      <!-- Right Column -->
+      <div class="c-lookbook__right">
+
+        <div class="c-lookbook__item c-lookbook__item--small">
+          {% if section.settings.top_right_image != blank %}
+            {{
+              section.settings.top_right_image
+              | image_url: width: 900
+              | image_tag:
+                loading: 'lazy',
+                class: 'c-lookbook__image'
+            }}
+          {% else %}
+            {{ 'image' | placeholder_svg_tag: 'c-lookbook__placeholder' }}
+          {% endif %}
+        </div>
+
+        <div class="c-lookbook__item c-lookbook__item--small">
+          {% if section.settings.bottom_right_image != blank %}
+            {{
+              section.settings.bottom_right_image
+              | image_url: width: 900
+              | image_tag:
+                loading: 'lazy',
+                class: 'c-lookbook__image'
+            }}
+          {% else %}
+            {{ 'image' | placeholder_svg_tag: 'c-lookbook__placeholder' }}
+          {% endif %}
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .c-lookbook {
+    background: {{ section.settings.bg_color }};
+    padding: 100px 20px;
+  }
+
+  .c-lookbook__container {
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  /* =========================
+     TOP
+  ========================== */
+  .c-lookbook__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 60px;
+    margin-bottom: 48px;
+  }
+
+  .c-lookbook__heading-wrap {
+    max-width: 600px;
+  }
+
+  .c-lookbook__eyebrow {
+    display: inline-block;
+    margin-bottom: 14px;
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: #7d7368;
+  }
+
+  .c-lookbook__heading {
+    margin: 0;
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    font-weight: 400;
+    color: #111;
+    font-family: "Times New Roman", serif;
+  }
+
+  .c-lookbook__content {
+    max-width: 360px;
+    padding-top: 14px;
+  }
+
+  .c-lookbook__description {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #5b534b;
+    margin-bottom: 22px;
+  }
+
+  .c-lookbook__button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #111;
+    padding-bottom: 6px;
+    transition: opacity 0.3s ease;
+  }
+
+  .c-lookbook__button::after {
+    content: "";
+    width: 40px;
+    height: 1px;
+    background: #111;
+    display: block;
+  }
+
+  .c-lookbook__button:hover {
+    opacity: 0.7;
+  }
+
+  /* =========================
+     GRID
+  ========================== */
+  .c-lookbook__grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 18px;
+  }
+
+  .c-lookbook__right {
+    display: grid;
+    gap: 18px;
+  }
+
+  .c-lookbook__item {
+    position: relative;
+    overflow: hidden;
+    background: #ddd2c7;
+  }
+
+  .c-lookbook__item--large {
+    min-height: 720px;
+  }
+
+  .c-lookbook__item--small {
+    min-height: 350px;
+  }
+
+  .c-lookbook__image,
+  .c-lookbook__placeholder {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .c-lookbook__image {
+    transition: transform 0.7s ease;
+  }
+
+  .c-lookbook__item:hover .c-lookbook__image {
+    transform: scale(1.04);
+  }
+
+  /* =========================
+     TABLET
+  ========================== */
+  @media screen and (max-width: 991px) {
+
+    .c-lookbook {
+      padding: 80px 20px;
+    }
+
+    .c-lookbook__top {
+      flex-direction: column;
+      gap: 28px;
+      margin-bottom: 40px;
+    }
+
+    .c-lookbook__content {
+      max-width: 100%;
+      padding-top: 0;
+    }
+
+    .c-lookbook__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .c-lookbook__item--large {
+      min-height: 560px;
+    }
+
+    .c-lookbook__right {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .c-lookbook__item--small {
+      min-height: 260px;
+    }
+  }
+
+  /* =========================
+     MOBILE
+  ========================== */
+  @media screen and (max-width: 767px) {
+
+    .c-lookbook {
+      padding: 64px 16px;
+    }
+
+    .c-lookbook__heading {
+      font-size: 48px;
+      line-height: 1;
+    }
+
+    .c-lookbook__description {
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .c-lookbook__grid {
+      gap: 12px;
+    }
+
+    .c-lookbook__right {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .c-lookbook__item--large {
+      min-height: 420px;
+    }
+
+    .c-lookbook__item--small {
+      min-height: 220px;
+    }
+
+    .c-lookbook__button {
+      font-size: 11px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "C - Summer Lookbook",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "— LOOKBOOK"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The summer mood."
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>Shot in Comporta over three quiet days in May.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "SEE THE FULL LOOKBOOK"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+
+    {
+      "type": "image_picker",
+      "id": "large_image",
+      "label": "Large Left Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "top_right_image",
+      "label": "Top Right Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "bottom_right_image",
+      "label": "Bottom Right Image"
+    },
+
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#f4efe8"
+    }
+  ],
+  "presets": [
+    {
+      "name": "C - Summer Lookbook"
+    }
+  ]
+}
+{% endschema %}

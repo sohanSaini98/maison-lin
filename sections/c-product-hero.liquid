@@ -1,0 +1,196 @@
+{% schema %}
+{
+  "name": "c Product Hero",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#8f9982"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "variant",
+      "name": "Variant",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Product Image"
+        },
+        {
+          "type": "color",
+          "id": "color",
+          "label": "Swatch Color",
+          "default": "#cccccc"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "c Product Hero"
+    }
+  ]
+}
+{% endschema %}
+
+<section class="c-product-hero">
+  <div class="c-wrapper">
+
+    <!-- Background Circle -->
+    <div class="c-bg-circle"></div>
+
+    <!-- Product Images -->
+    <div class="c-product">
+      {% for block in section.blocks %}
+        <img 
+          src="{{ block.settings.image | image_url: width: 1000 }}" 
+          class="c-product-img {% if forloop.first %}active{% endif %}"
+          data-index="{{ forloop.index0 }}"
+          loading="lazy"
+        >
+      {% endfor %}
+    </div>
+
+    <!-- Swatches -->
+    <div class="c-swatches">
+      {% for block in section.blocks %}
+        <div 
+          class="c-swatch {% if forloop.first %}active{% endif %}"
+          style="background: {{ block.settings.color }};"
+          data-index="{{ forloop.index0 }}">
+        </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+<style>
+.c-product-hero {
+  background: {{ section.settings.bg_color }};
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Wrapper */
+.c-wrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* Circle (RIGHT SIDE BIG) */
+.c-bg-circle {
+  position: absolute;
+  width: 700px;
+  height: 700px;
+  background: rgba(0,0,0,0.08);
+  border-radius: 50%;
+  right: 10%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Product (LEFT SIDE) */
+.c-product {
+  position: absolute;
+  left: 18%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Product Image */
+.c-product-img {
+  width: 420px;
+  display: none;
+}
+
+.c-product-img.active {
+  display: block;
+}
+
+/* Swatches (CENTER RIGHT) */
+.c-swatches {
+  position: absolute;
+  right: 28%;
+  top: 55%;
+  transform: translateY(-50%);
+  display: flex;
+  gap: 14px;
+}
+
+/* Swatch */
+.c-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: 0.3s;
+}
+
+.c-swatch.active {
+  border-color: #000;
+  transform: scale(1.2);
+}
+
+/* =========================
+   MOBILE
+========================= */
+@media (max-width: 768px) {
+
+  .c-product-hero {
+    height: 80vh;
+  }
+
+  .c-bg-circle {
+    width: 320px;
+    height: 320px;
+    right: 50%;
+    transform: translate(50%, -50%);
+  }
+
+  .c-product {
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .c-product-img {
+    width: 260px;
+  }
+
+  .c-swatches {
+    bottom: 40px;
+    top: auto;
+    right: 50%;
+    transform: translateX(50%);
+  }
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const swatches = document.querySelectorAll(".c-swatch");
+  const images = document.querySelectorAll(".c-product-img");
+
+  swatches.forEach(swatch => {
+    swatch.addEventListener("click", function () {
+
+      let index = this.getAttribute("data-index");
+
+      swatches.forEach(s => s.classList.remove("active"));
+      images.forEach(img => img.classList.remove("active"));
+
+      this.classList.add("active");
+      images[index].classList.add("active");
+
+    });
+  });
+
+});
+</script>

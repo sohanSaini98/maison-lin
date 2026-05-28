@@ -1,0 +1,203 @@
+{% schema %}
+{
+  "name": "Editorial Split Slider",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        { "type": "image_picker", "id": "left_image", "label": "Left Image" },
+        { "type": "text", "id": "small_heading", "label": "Small Heading", "default": "SLIDE 01 / 03 — EDIT" },
+        { "type": "text", "id": "heading_line1", "label": "Heading Line 1", "default": "Dressed up," },
+        { "type": "text", "id": "heading_line2", "label": "Heading Line 2", "default": "quietly." },
+        { "type": "textarea", "id": "description", "label": "Description" },
+        { "type": "text", "id": "button_label", "label": "Button Label", "default": "SHOP NOW" },
+        { "type": "url", "id": "button_link", "label": "Button Link" },
+        { "type": "color", "id": "bg_left", "label": "Left Background", "default": "#c08f7e" },
+        { "type": "color", "id": "bg_right", "label": "Right Background", "default": "#e7dfd3" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Editorial Slider" }]
+}
+{% endschema %}
+
+<section class="editorial-slider">
+  <div class="slider-wrapper">
+
+    <div class="slides">
+      {% for block in section.blocks %}
+        <div class="slide" {{ block.shopify_attributes }}>
+          
+          <!-- LEFT -->
+          <div class="split-left" style="background: {{ block.settings.bg_left }}">
+            {% if block.settings.left_image %}
+              <img src="{{ block.settings.left_image | image_url: width: 1200 }}" alt="">
+            {% endif %}
+          </div>
+
+          <!-- RIGHT -->
+          <div class="split-right" style="background: {{ block.settings.bg_right }}">
+            <div class="content">
+              <p class="small-heading">{{ block.settings.small_heading }}</p>
+
+              <h2 class="main-heading">
+                {{ block.settings.heading_line1 }}
+                <span>{{ block.settings.heading_line2 }}</span>
+              </h2>
+
+              <p class="description">{{ block.settings.description }}</p>
+
+              {% if block.settings.button_label != blank %}
+                <a href="{{ block.settings.button_link }}" class="cta-btn">
+                  {{ block.settings.button_label }}
+                </a>
+              {% endif %}
+            </div>
+          </div>
+
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- NAVIGATION -->
+    <div class="slider-nav-center">
+      <button class="nav prev">&#8592;</button>
+      <div class="line"></div>
+      <button class="nav next">&#8594;</button>
+    </div>
+
+  </div>
+</section>
+
+<style>
+.editorial-slider {
+  position: relative;
+  overflow: hidden;
+}
+
+.slider-wrapper {
+  position: relative;
+}
+
+.slides {
+  display: flex;
+  transition: transform 0.6s ease;
+}
+
+.slide {
+  min-width: 100%;
+  display: flex;
+}
+
+/* SPLIT */
+.split-left, .split-right {
+  width: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.split-left img {
+  width: 70%;
+}
+
+/* TYPOGRAPHY */
+.content {
+  max-width: 420px;
+      margin-bottom: 118px;
+    margin-top: 30px;
+}
+
+.small-heading {
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+}
+
+.main-heading {
+  font-family: serif;
+  font-size: 52px;
+}
+
+.main-heading span {
+  display: block;
+  font-style: italic;
+}
+
+.description {
+  margin: 20px 0;
+}
+
+.cta-btn {
+  background: #111;
+  color: #fff;
+  padding: 12px 28px;
+  text-decoration: none;
+}
+
+/* CENTER NAV LIKE IMAGE */
+.slider-nav-center {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav {
+  border: 1px solid #999;
+  background: transparent;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.line {
+  width: 80px;
+  height: 1px;
+  background: #999;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .slide {
+    flex-direction: column;
+  }
+
+  .split-left, .split-right {
+    width: 100%;
+  }
+
+  .main-heading {
+    font-size: 32px;
+  }
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const slider = document.querySelector(".slides");
+  const slides = document.querySelectorAll(".slide");
+  const next = document.querySelector(".next");
+  const prev = document.querySelector(".prev");
+
+  let index = 0;
+
+  function updateSlide() {
+    slider.style.transform = "translateX(-" + index * 100 + "%)";
+  }
+
+  next.addEventListener("click", () => {
+    index = (index + 1) % slides.length;
+    updateSlide();
+  });
+
+  prev.addEventListener("click", () => {
+    index = (index - 1 + slides.length) % slides.length;
+    updateSlide();
+  });
+});
+</script>

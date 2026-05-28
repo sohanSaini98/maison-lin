@@ -1,0 +1,172 @@
+{% schema %}
+{
+  "name": "c custom hero",
+  "settings": [
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#8f9982"
+    },
+    {
+      "type": "color",
+      "id": "card_color",
+      "label": "Card Color",
+      "default": "#7f8a73"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border Color",
+      "default": "#6f7a65"
+    },
+    {
+      "type": "text",
+      "id": "small_text",
+      "label": "Bottom Left Text",
+      "default": "ATELIER LISBON · 2026"
+    },
+    {
+      "type": "range",
+      "id": "circle_size",
+      "min": 50,
+      "max": 300,
+      "step": 10,
+      "default": 120,
+      "label": "Circle Size"
+    }
+  ],
+  "presets": [
+    {
+      "name": "c custom hero"
+    }
+  ]
+}
+{% endschema %}
+
+<section class="c-editorial-hero">
+  <div class="c-container">
+    
+    <!-- Left rectangle -->
+    <div class="c-box c-small-box"></div>
+
+    <!-- Right big rectangle -->
+    <div class="c-box c-big-box">
+      <div class="c-circle"></div>
+    </div>
+
+    <!-- Bottom overlay block -->
+    <div class="c-overlay-block"></div>
+
+    <!-- Footer text -->
+    <div class="c-footer-text">
+      {{ section.settings.small_text }}
+    </div>
+
+  </div>
+</section>
+
+<style>
+.c-editorial-hero {
+  background: {{ section.settings.bg_color }};
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.c-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Boxes */
+.c-box {
+  position: absolute;
+  border: 1px solid {{ section.settings.border_color }};
+}
+
+/* Small left box */
+.c-small-box {
+  width: 180px;
+  height: 260px;
+  left: 20%;
+  top: 30%;
+}
+
+/* Big right box */
+.c-big-box {
+  width: 300px;
+  height: 400px;
+  right: 20%;
+  top: 20%;
+}
+
+/* Circle */
+.c-circle {
+  width: {{ section.settings.circle_size }}px;
+  height: {{ section.settings.circle_size }}px;
+  background: rgba(0,0,0,0.1);
+  border-radius: 50%;
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Bottom overlay block */
+.c-overlay-block {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50%;
+  height: 35%;
+  background: {{ section.settings.card_color }};
+  opacity: 0.6;
+}
+
+/* Footer text */
+.c-footer-text {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: rgba(0,0,0,0.6);
+  font-family: "Helvetica Neue", sans-serif;
+}
+
+/* =========================
+   RESPONSIVE (MOBILE)
+========================= */
+@media (max-width: 768px) {
+
+  .c-editorial-hero {
+    height: 80vh;
+  }
+
+  .c-small-box {
+    width: 120px;
+    height: 180px;
+    left: 10%;
+    top: 35%;
+  }
+
+  .c-big-box {
+    width: 200px;
+    height: 280px;
+    right: 10%;
+    top: 25%;
+  }
+
+  .c-overlay-block {
+    width: 80%;
+    height: 30%;
+  }
+
+  .c-footer-text {
+    font-size: 10px;
+  }
+}
+</style>

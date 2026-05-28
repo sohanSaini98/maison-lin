@@ -1,0 +1,264 @@
+{% schema %}
+{
+  "name": "Editorial Product Grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Top Tagline",
+      "default": "NEW IN"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Main Heading",
+      "default": "Just arrived — Summer 26."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Right Description",
+      "default": "Eight pieces, fresh from the workroom. We make in small runs, so when they're gone — they're gone."
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link Label",
+      "default": "SHOP ALL NEW IN"
+    },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Link URL"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Select Product"
+        },
+        {
+          "type": "select",
+          "id": "badge",
+          "label": "Badge",
+          "options": [
+            { "value": "", "label": "None" },
+            { "value": "NEW", "label": "NEW" },
+            { "value": "RESTOCKED", "label": "RESTOCKED" },
+            { "value": "LAST FEW", "label": "LAST FEW" }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Editorial Product Grid"
+    }
+  ]
+}
+{% endschema %}
+
+<section class="c-editorial-grid">
+  <div class="page-width">
+
+    <!-- TOP -->
+    <div class="c-top-row">
+      <div class="c-left">
+        <p class="c-tagline">— {{ section.settings.tagline }}</p>
+        <h2 class="c-heading">{{ section.settings.heading }}</h2>
+      </div>
+
+      <div class="c-right">
+        <p class="c-desc">{{ section.settings.description }}</p>
+        <a href="{{ section.settings.link_url }}" class="c-link">
+          {{ section.settings.link_label }} →
+        </a>
+      </div>
+    </div>
+
+    <!-- GRID -->
+    <div class="c-grid">
+      {% for block in section.blocks %}
+        {% assign product = block.settings.product %}
+        {% if product != blank %}
+
+        {% assign variant = product.selected_or_first_available_variant %}
+
+        <div class="c-card" {{ block.shopify_attributes }}>
+
+          <a href="{{ product.url }}">
+
+            <!-- IMAGE -->
+            <div class="c-image-wrap">
+
+              {% if block.settings.badge != blank %}
+                <span class="c-badge">{{ block.settings.badge }}</span>
+              {% endif %}
+
+              {% if variant.image %}
+                <img src="{{ variant.image | image_url: width: 600 }}" alt="{{ product.title }}">
+              {% else %}
+                <img src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.title }}">
+              {% endif %}
+
+            </div>
+
+            <!-- INFO -->
+            <div class="c-info">
+
+              <div class="c-title-price">
+                <h3 class="c-title">{{ product.title }}</h3>
+                <span class="c-price">{{ variant.price | money }}</span>
+              </div>
+
+              <!-- COLORS -->
+              <div class="c-colors">
+                {% for option in product.options_with_values %}
+                  {% if option.name == 'Color' or option.name == 'Colour' %}
+                    {% for value in option.values %}
+                      <span class="c-color-dot" style="background: {{ value | downcase }}"></span>
+                    {% endfor %}
+                  {% endif %}
+                {% endfor %}
+              </div>
+
+            </div>
+
+          </a>
+
+        </div>
+
+        {% endif %}
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+<style>
+.c-editorial-grid {
+  background: #e9e3d9;
+  padding: 80px 20px;
+}
+
+/* TOP */
+.c-top-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 50px;
+}
+
+.c-left {
+  max-width: 500px;
+}
+
+.c-tagline {
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.c-heading {
+  font-family: serif;
+  font-size: 56px;
+  line-height: 1.1;
+}
+
+.c-right {
+  max-width: 350px;
+}
+
+.c-desc {
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.c-link {
+  font-size: 12px;
+  text-decoration: none;
+  border-bottom: 1px solid #000;
+}
+
+/* GRID */
+.c-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+/* CARD */
+.c-image-wrap {
+  position: relative;
+  background: #ddd;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.c-image-wrap img {
+  width: 80%;
+  object-fit: contain;
+}
+
+.c-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 10px;
+}
+
+/* INFO */
+.c-title-price {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+.c-card a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.c-colors {
+  margin-top: 6px;
+}
+
+.c-color-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 5px;
+  border: 1px solid #aaa;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+
+  .c-top-row {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .c-heading {
+    font-size: 34px;
+  }
+
+  .c-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .c-image-wrap {
+    height: 220px;
+  }
+}
+</style>

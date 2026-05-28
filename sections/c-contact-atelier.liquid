@@ -1,0 +1,529 @@
+{% comment %}
+  Contact Atelier Section
+{% endcomment %}
+
+<section class="c-contact">
+  <div class="c-contact__container page-width">
+
+    <div class="c-contact__grid">
+
+      <!-- LEFT CONTENT -->
+      <div class="c-contact__content">
+
+        {% if section.settings.subheading != blank %}
+          <p class="c-contact__subheading">
+            {{ section.settings.subheading }}
+          </p>
+        {% endif %}
+
+        {% if section.settings.heading != blank %}
+          <h2 class="c-contact__heading">
+            {{ section.settings.heading }}
+          </h2>
+        {% endif %}
+
+        {% if section.settings.description != blank %}
+          <div class="c-contact__description">
+            {{ section.settings.description }}
+          </div>
+        {% endif %}
+
+        <div class="c-contact__meta">
+
+          {% if section.settings.address != blank %}
+            <div class="c-contact__meta-item">
+              <span class="c-contact__label">Atelier</span>
+              <div class="c-contact__value">
+                {{ section.settings.address }}
+              </div>
+            </div>
+          {% endif %}
+
+          {% if section.settings.email != blank %}
+            <div class="c-contact__meta-item">
+              <span class="c-contact__label">Email</span>
+              <div class="c-contact__value">
+                <a href="mailto:{{ section.settings.email }}">
+                  {{ section.settings.email }}
+                </a>
+              </div>
+            </div>
+          {% endif %}
+
+          {% if section.settings.hours != blank %}
+            <div class="c-contact__meta-item">
+              <span class="c-contact__label">Hours</span>
+              <div class="c-contact__value">
+                {{ section.settings.hours }}
+              </div>
+            </div>
+          {% endif %}
+
+          {% if section.settings.visit != blank %}
+            <div class="c-contact__meta-item">
+              <span class="c-contact__label">Visit</span>
+              <div class="c-contact__value">
+                {{ section.settings.visit }}
+              </div>
+            </div>
+          {% endif %}
+
+        </div>
+
+      </div>
+
+      <!-- RIGHT FORM -->
+      <div class="c-contact__form-wrap">
+
+        {% form 'contact', class: 'c-contact__form' %}
+
+          <div class="c-contact__fields">
+
+            <div class="c-contact__field">
+              <label class="c-contact__field-label">
+                Name
+              </label>
+
+              <input
+                type="text"
+                name="contact[name]"
+                class="c-contact__input"
+                placeholder="Your name"
+                required
+              >
+            </div>
+
+            <div class="c-contact__field">
+              <label class="c-contact__field-label">
+                Email
+              </label>
+
+              <input
+                type="email"
+                name="contact[email]"
+                class="c-contact__input"
+                placeholder="you@something.com"
+                required
+              >
+            </div>
+
+            <div class="c-contact__field">
+              <label class="c-contact__field-label">
+                Phone (Optional)
+              </label>
+
+              <input
+                type="tel"
+                name="contact[phone]"
+                class="c-contact__input"
+                placeholder="+351..."
+              >
+            </div>
+
+            <div class="c-contact__field">
+              <label class="c-contact__field-label">
+                Subject
+              </label>
+
+              <input
+                type="text"
+                name="contact[subject]"
+                class="c-contact__input"
+                placeholder="General enquiry"
+              >
+            </div>
+
+          </div>
+
+          <div class="c-contact__field c-contact__field--full">
+            <label class="c-contact__field-label">
+              Message
+            </label>
+
+            <textarea
+              name="contact[body]"
+              class="c-contact__textarea"
+              placeholder="A few lines about what you're after..."
+              required
+            ></textarea>
+          </div>
+
+          {% if form.posted_successfully? %}
+            <p class="c-contact__success">
+              Thank you. Your message has been sent.
+            </p>
+          {% endif %}
+
+          {% if form.errors %}
+            <div class="c-contact__error">
+              {{ form.errors | default_errors }}
+            </div>
+          {% endif %}
+
+          <div class="c-contact__bottom">
+
+            {% if section.settings.note != blank %}
+              <div class="c-contact__note">
+                {{ section.settings.note }}
+              </div>
+            {% endif %}
+
+            <button
+              type="submit"
+              class="c-contact__button"
+            >
+              {{ section.settings.button_text }}
+            </button>
+
+          </div>
+
+        {% endform %}
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .c-contact {
+    background: {{ section.settings.bg_color }};
+    padding: 100px 20px;
+  }
+
+  .c-contact__container {
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .c-contact__grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 100px;
+    align-items: start;
+  }
+
+  /* LEFT */
+  .c-contact__content {
+    max-width: 560px;
+  }
+
+  .c-contact__subheading {
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: #8c8174;
+    margin-bottom: 16px;
+    line-height: 1;
+  }
+
+  .c-contact__heading {
+    font-size: 78px;
+    line-height: 0.92;
+    letter-spacing: -0.05em;
+    color: #111111;
+    margin: 0 0 34px;
+    font-weight: 400;
+    font-family: serif;
+    max-width: 360px;
+  }
+
+  .c-contact__description {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #5f5a52;
+    max-width: 470px;
+    margin-bottom: 48px;
+  }
+
+  .c-contact__meta {
+    border-top: 1px solid rgba(0,0,0,0.12);
+    padding-top: 36px;
+  }
+
+  .c-contact__meta-item {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 34px;
+    margin-bottom: 26px;
+  }
+
+  .c-contact__label {
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: #8c8174;
+  }
+
+  .c-contact__value {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #111111;
+  }
+
+  .c-contact__value a {
+    color: inherit;
+    text-decoration: underline;
+  }
+
+  /* FORM */
+  .c-contact__fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 34px 24px;
+  }
+
+  .c-contact__field {
+    width: 100%;
+  }
+
+  .c-contact__field--full {
+    margin-top: 34px;
+  }
+
+  .c-contact__field-label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: #8c8174;
+    margin-bottom: 16px;
+  }
+
+  .c-contact__input,
+  .c-contact__textarea {
+    width: 100%;
+    border: 0;
+    border-bottom: 1px solid #1a1a1a;
+    background: transparent;
+    padding: 0 0 14px;
+    font-size: 16px;
+    color: #111111;
+    outline: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .c-contact__textarea {
+    min-height: 120px;
+    resize: vertical;
+    padding-top: 0;
+  }
+
+  .c-contact__input::placeholder,
+  .c-contact__textarea::placeholder {
+    color: #6f685e;
+  }
+
+  .c-contact__bottom {
+    margin-top: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+  }
+
+  .c-contact__note {
+    max-width: 320px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #7b7368;
+  }
+
+  .c-contact__button {
+    border: 0;
+    background: #111111;
+    color: #ffffff;
+    padding: 18px 34px;
+    min-width: 190px;
+    cursor: pointer;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    transition: opacity 0.3s ease;
+  }
+
+  .c-contact__button:hover {
+    opacity: 0.82;
+  }
+
+  .c-contact__success {
+    margin-top: 20px;
+    color: #0b7a43;
+    font-size: 14px;
+  }
+
+  .c-contact__error {
+    margin-top: 20px;
+    color: #c0392b;
+    font-size: 14px;
+  }
+
+  /* TABLET */
+  @media screen and (max-width: 991px) {
+    .c-contact {
+      padding: 80px 20px;
+    }
+
+    .c-contact__grid {
+      grid-template-columns: 1fr;
+      gap: 70px;
+    }
+
+    .c-contact__heading {
+      font-size: 58px;
+      max-width: 280px;
+    }
+  }
+
+  /* MOBILE */
+  @media screen and (max-width: 767px) {
+    .c-contact {
+      padding: 60px 16px;
+    }
+
+    .c-contact__heading {
+      font-size: 44px;
+      max-width: 220px;
+      margin-bottom: 24px;
+    }
+
+    .c-contact__description {
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 38px;
+    }
+
+    .c-contact__meta {
+      padding-top: 28px;
+    }
+
+    .c-contact__meta-item {
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .c-contact__value {
+      font-size: 15px;
+    }
+
+    .c-contact__fields {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .c-contact__field--full {
+      margin-top: 28px;
+    }
+
+    .c-contact__field-label {
+      margin-bottom: 12px;
+      font-size: 10px;
+    }
+
+    .c-contact__input,
+    .c-contact__textarea {
+      font-size: 15px;
+      padding-bottom: 12px;
+    }
+
+    .c-contact__textarea {
+      min-height: 100px;
+    }
+
+    .c-contact__bottom {
+      margin-top: 34px;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .c-contact__note {
+      max-width: 100%;
+      font-size: 13px;
+    }
+
+    .c-contact__button {
+      width: 100%;
+      min-width: 100%;
+      padding: 16px 24px;
+      font-size: 11px;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "C Contact Atelier",
+  "tag": "section",
+  "class": "section-c-contact",
+  "settings": [
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Say Hello"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Write to the atelier."
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>For stockist enquiries, press, repairs, or just to ask a question — we answer every message, usually within a day.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "address",
+      "label": "Address",
+      "default": "<p>Rua Capitão Leitão 18<br>1950–052 Lisboa, Portugal</p>"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Email",
+      "default": "hello@example.com"
+    },
+    {
+      "type": "text",
+      "id": "hours",
+      "label": "Hours",
+      "default": "Mon — Fri, 10:00 — 18:00 WET"
+    },
+    {
+      "type": "text",
+      "id": "visit",
+      "label": "Visit",
+      "default": "By appointment, Thursdays & Fridays"
+    },
+    {
+      "type": "richtext",
+      "id": "note",
+      "label": "Bottom Note",
+      "default": "<p>We answer every message, usually within one working day.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Send Message"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#ece8df"
+    }
+  ],
+  "presets": [
+    {
+      "name": "C Contact Atelier"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,276 @@
+{% comment %}
+------------------------------------------------------------------------------
+SECTION: C Minimal Architectural Layout
+FILE: sections/c-minimal-architectural-layout.liquid
+------------------------------------------------------------------------------
+Exact layout based on provided reference image
+Only:
+- Background color
+- Center architectural shape
+- Optional image with zoom hover
+- No heading/content
+------------------------------------------------------------------------------
+{% endcomment %}
+
+<section
+  class="c-arch-layout"
+  style="
+    --c-section-height-desktop: {{ section.settings.height_desktop }}px;
+    --c-section-height-mobile: {{ section.settings.height_mobile }}px;
+
+    --c-bg-color: {{ section.settings.background_color }};
+    --c-shape-color: {{ section.settings.shape_color }};
+    --c-line-color: {{ section.settings.line_color }};
+  "
+>
+
+  <!-- IMAGE -->
+  {% if section.settings.image != blank %}
+    <div class="c-arch-layout__media">
+      {{
+        section.settings.image
+        | image_url: width: 2400
+        | image_tag:
+          loading: 'lazy',
+          class: 'c-arch-layout__image',
+          alt: 'Architectural Background'
+      }}
+    </div>
+  {% endif %}
+
+  <!-- ARCHITECTURE -->
+  <div class="c-arch-layout__wrapper">
+
+    <!-- ROOF -->
+    <div class="c-arch-layout__roof"></div>
+
+    <!-- BODY -->
+    <div class="c-arch-layout__body">
+
+      <!-- DOOR -->
+      <div class="c-arch-layout__door"></div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<style>
+
+  .c-arch-layout {
+    position: relative;
+    overflow: hidden;
+
+    width: 100%;
+    height: var(--c-section-height-desktop);
+
+    background: var(--c-bg-color);
+  }
+
+  /* IMAGE */
+  .c-arch-layout__media {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .c-arch-layout__image {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transform: scale(1);
+    transition: transform 6s ease;
+
+    will-change: transform;
+  }
+
+  /* HOVER ZOOM */
+  .c-arch-layout:hover .c-arch-layout__image {
+    transform: scale(1.12);
+  }
+
+  /* WRAPPER */
+  .c-arch-layout__wrapper {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    height: 100%;
+  }
+
+  /* ROOF */
+  .c-arch-layout__roof {
+    position: absolute;
+
+    top: 0;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 82%;
+    height: 230px;
+
+    background: var(--c-shape-color);
+
+    clip-path: polygon(
+      50% 0%,
+      100% 72%,
+      100% 100%,
+      0% 100%,
+      0% 72%
+    );
+
+    border-top: 1px solid var(--c-line-color);
+  }
+
+  /* BODY */
+  .c-arch-layout__body {
+    position: absolute;
+
+    left: 50%;
+    bottom: 0;
+
+    transform: translateX(-50%);
+
+    width: 82%;
+    height: calc(100% - 230px);
+
+    background: var(--c-shape-color);
+
+    border-top: 1px solid var(--c-line-color);
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+  }
+
+  /* DOOR */
+  .c-arch-layout__door {
+    width: 190px;
+    height: 260px;
+
+    background: var(--c-bg-color);
+  }
+
+  /* TABLET */
+  @media screen and (max-width: 989px) {
+
+    .c-arch-layout {
+      height: 650px;
+    }
+
+    .c-arch-layout__roof {
+      width: 90%;
+      height: 180px;
+    }
+
+    .c-arch-layout__body {
+      width: 90%;
+      height: calc(100% - 180px);
+    }
+
+    .c-arch-layout__door {
+      width: 150px;
+      height: 210px;
+    }
+  }
+
+  /* MOBILE */
+  @media screen and (max-width: 749px) {
+
+    .c-arch-layout {
+      height: var(--c-section-height-mobile);
+    }
+
+    .c-arch-layout__roof {
+      width: 92%;
+      height: 120px;
+    }
+
+    .c-arch-layout__body {
+      width: 92%;
+      height: calc(100% - 120px);
+    }
+
+    .c-arch-layout__door {
+      width: 90px;
+      height: 150px;
+    }
+
+    /* softer mobile zoom */
+    .c-arch-layout:hover .c-arch-layout__image {
+      transform: scale(1.06);
+    }
+  }
+
+</style>
+
+{% schema %}
+{
+  "name": "C Minimal Architecture",
+  "tag": "section",
+  "class": "section-c-minimal-architecture",
+  "settings": [
+
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background Image"
+    },
+
+    {
+      "type": "range",
+      "id": "height_desktop",
+      "label": "Desktop Height",
+      "min": 400,
+      "max": 1200,
+      "step": 20,
+      "default": 720,
+      "unit": "px"
+    },
+
+    {
+      "type": "range",
+      "id": "height_mobile",
+      "label": "Mobile Height",
+      "min": 300,
+      "max": 900,
+      "step": 20,
+      "default": 500,
+      "unit": "px"
+    },
+
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#e6ddca"
+    },
+
+    {
+      "type": "color",
+      "id": "shape_color",
+      "label": "Shape Color",
+      "default": "#b9ae9c"
+    },
+
+    {
+      "type": "color",
+      "id": "line_color",
+      "label": "Line Color",
+      "default": "#c8bcaa"
+    }
+
+  ],
+
+  "presets": [
+    {
+      "name": "C Minimal Architecture"
+    }
+  ]
+}
+{% endschema %}
